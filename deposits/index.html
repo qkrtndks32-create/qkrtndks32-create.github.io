@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; connect-src https://www.googleapis.com; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="입금 목록">
+  <title>입금 목록 | 빌딩 매니저</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-180.png">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>입금 목록</h1>
+      <select id="building" aria-label="건물" hidden></select>
+    </header>
+    <p id="message" role="status" hidden></p>
+    <section id="login" hidden>
+      <p>PC 프로그램에서 연결한 것과 같은 구글 계정으로 로그인하세요. 입금 내역을 보기만 하고 고치지 않습니다.</p>
+      <button id="login-button" class="primary" type="button">구글로 로그인</button>
+    </section>
+    <section id="viewer" hidden>
+      <div class="tabs" role="group" aria-label="입금 종류">
+        <button type="button" data-kind="rent">월세</button>
+        <button type="button" data-kind="fee">관리비</button>
+      </div>
+      <div class="month">
+        <button id="previous" type="button" aria-label="이전 달">‹</button>
+        <h2 id="month"></h2>
+        <button id="next" type="button" aria-label="다음 달">›</button>
+      </div>
+      <p class="total"><span id="count"></span><strong id="total"></strong></p>
+      <div id="list"></div>
+      <footer>
+        <p id="saved"></p>
+        <div>
+          <button id="refresh" type="button">새로 불러오기</button>
+          <button id="logout" type="button">로그아웃</button>
+        </div>
+      </footer>
+    </section>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
